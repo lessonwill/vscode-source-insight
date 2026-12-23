@@ -9,7 +9,7 @@ if not exist "%KIT%\setup.cjs" goto unpack
 if not exist "%KIT%\si-workbench.vsix" goto unpack
 if not exist "%KIT%\preferences.json" goto unpack
 if not exist "%KIT%\jsonc\main.js" goto unpack
-echo VS Code - Source Insight 1.3.2
+echo VS Code - Source Insight 1.3.3
 echo Checking Visual Studio Code...
 set "CODE_HOME=%LOCALAPPDATA%\Programs\Microsoft VS Code"
 call :compatible

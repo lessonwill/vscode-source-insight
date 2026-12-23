@@ -9,13 +9,13 @@ module.exports = function makeLookup(v) {
     const original=selected || (wordRange?doc.getText(wordRange):'');
     const project=!!v.workspace.workspaceFolders?.length;
     const pick=active=v.window.createQuickPick();
-    pick.title='查找引用  ·  Lookup References';
-    pick.placeholder='输入符号名称，按 Enter 搜索';
+    pick.title='Find References';
+    pick.placeholder='Enter a symbol name and press Enter to search';
     pick.value=original;
     pick.valueSelection=[0,original.length];
     pick.sortByLabel=false;
-    const search={label:project?'$(search) 搜索整个工程':'$(search) 搜索已打开的文件',alwaysShow:true,description:'Enter · 区分大小写，匹配完整单词'};
-    const current={label:'$(file-code) 仅搜索当前文件',alwaysShow:true};
+    const search={label:project?'$(search) Search Entire Project':'$(search) Search Open Files',alwaysShow:true,description:'Enter · Case-sensitive, whole words only'};
+    const current={label:'$(file-code) Search Current File Only',alwaysShow:true};
     let results=[],complete=false,closed=false;
     function render(){
       if(closed)return;
@@ -23,7 +23,7 @@ module.exports = function makeLookup(v) {
       const same=text===original && !!wordRange && original===doc.getText(wordRange);
       const items=[search,current];
       if(same){
-        const label=complete?(results.length?'语言服务返回 '+results.length+' 个位置':'暂无语义引用，可按 Enter 搜索文本'):'正在查询语义引用…';
+        const label=complete?(results.length?'References from language service: '+results.length:'No references from the language service. Press Enter to search for text.'):'Looking up references…';
         items.push({label,kind:v.QuickPickItemKind.Separator},...results);
       }
       pick.items=items;
@@ -49,7 +49,7 @@ module.exports = function makeLookup(v) {
         }
         const opts={query,matchWholeWord:whole,isCaseSensitive:true,isRegexp:false,triggerSearch:true,focusResults:true,onlyOpenEditors:!project,contextLines:0,filesToInclude:'',filesToExclude:'',useExcludeSettingsAndIgnoreFiles:true,showIncludesExcludes:false};
         await v.commands.executeCommand('search.action.openNewEditor',opts);
-      }catch(err){v.window.showErrorMessage('查找引用失败 — '+err.message)}
+      }catch(err){v.window.showErrorMessage('Could not find references — '+err.message)}
     });
     render();
     pick.show();

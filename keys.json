@@ -7,129 +7,129 @@
     },
     {
       "command": "si.focusSymbols",
-      "title": "Source Insight: 聚焦左侧符号搜索",
+      "title": "Source Insight: Focus Symbol Search",
       "icon": "$(symbol-method)"
     },
     {
       "command": "si.toggleSymbols",
-      "title": "Source Insight: 显示或隐藏符号栏"
+      "title": "Source Insight: Toggle Symbols Panel"
     },
     {
       "command": "si.sortSymbols",
-      "title": "Source Insight: 切换符号排序"
+      "title": "Source Insight: Toggle Symbol Sort Order"
     },
     {
       "command": "si.bookmarks",
-      "title": "Source Insight: 管理书签"
+      "title": "Source Insight: Manage Bookmarks"
     },
     {
       "command": "si.nextFunction",
-      "title": "Source Insight: 下一函数"
+      "title": "Source Insight: Go to Next Function"
     },
     {
       "command": "si.prevFunction",
-      "title": "Source Insight: 上一函数"
+      "title": "Source Insight: Go to Previous Function"
     },
     {
       "command": "si.selectionStart",
-      "title": "Source Insight: 转到选区开头"
+      "title": "Source Insight: Go to Start of Selection"
     },
     {
       "command": "si.selectionEnd",
-      "title": "Source Insight: 转到选区末尾"
+      "title": "Source Insight: Go to End of Selection"
     },
     {
       "command": "si.blockUp",
-      "title": "Source Insight: 上一段"
+      "title": "Source Insight: Go to Previous Paragraph"
     },
     {
       "command": "si.blockDown",
-      "title": "Source Insight: 下一段"
+      "title": "Source Insight: Go to Next Paragraph"
     },
     {
       "command": "si.parenLeft",
-      "title": "Source Insight: 左侧括号"
+      "title": "Source Insight: Go to Previous Bracket"
     },
     {
       "command": "si.parenRight",
-      "title": "Source Insight: 右侧括号"
+      "title": "Source Insight: Go to Next Bracket"
     },
     {
       "command": "si.selectWord",
-      "title": "Source Insight: 选择单词"
+      "title": "Source Insight: Select Word"
     },
     {
       "command": "si.selectSentence",
-      "title": "Source Insight: 选择语句"
+      "title": "Source Insight: Select Statement"
     },
     {
       "command": "si.highlight",
-      "title": "Source Insight: 高亮或取消高亮单词",
+      "title": "Source Insight: Toggle Word Highlight",
       "icon": "$(symbol-color)"
     },
     {
       "command": "si.selectionHistory",
-      "title": "Source Insight: 最近选区"
+      "title": "Source Insight: Show Selection History"
     },
     {
       "command": "si.newLine",
-      "title": "Source Insight: 插入换行并保持光标"
+      "title": "Source Insight: Split Line and Keep Cursor Position"
     },
     {
       "command": "si.cutLine",
-      "title": "Source Insight: 剪切整行"
+      "title": "Source Insight: Cut Line"
     },
     {
       "command": "si.copyLine",
-      "title": "Source Insight: 复制整行"
+      "title": "Source Insight: Copy Line"
     },
     {
       "command": "si.pasteLine",
-      "title": "Source Insight: 行首粘贴"
+      "title": "Source Insight: Paste at Start of Line"
     },
     {
       "command": "si.cutRight",
-      "title": "Source Insight: 剪切至行尾"
+      "title": "Source Insight: Cut to End of Line"
     },
     {
       "command": "si.copyRight",
-      "title": "Source Insight: 复制至行尾"
+      "title": "Source Insight: Copy to End of Line"
     },
     {
       "command": "si.openFiles",
-      "title": "Source Insight: 查找项目文件或打开本地文件",
+      "title": "Source Insight: Find Project File or Open File",
       "icon": "$(files)"
     },
     {
       "command": "si.layoutB",
-      "title": "Source Insight: 布局B（代码和符号）"
+      "title": "Source Insight: Layout B (Editor and Symbols)"
     },
     {
       "command": "si.layoutC",
-      "title": "Source Insight: 布局C（代码和工程）"
+      "title": "Source Insight: Layout C (Editor and Project)"
     },
     {
       "command": "si.layoutD",
-      "title": "Source Insight: 布局D（仅编辑器）"
+      "title": "Source Insight: Layout D (Editor Only)"
     },
     {
       "command": "si.back",
-      "title": "Source Insight: 后退",
+      "title": "Source Insight: Go Back",
       "icon": "$(arrow-left)"
     },
     {
       "command": "si.forward",
-      "title": "Source Insight: 前进",
+      "title": "Source Insight: Go Forward",
       "icon": "$(arrow-right)"
     },
     {
       "command": "si.definition",
-      "title": "Source Insight: 跳到定义",
+      "title": "Source Insight: Go to Definition",
       "icon": "$(go-to-file)"
     },
     {
       "command": "si.references",
-      "title": "Source Insight: 查找引用 (Lookup References)",
+      "title": "Source Insight: Find References",
       "icon": "$(references)"
     }
   ],

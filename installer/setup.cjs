@@ -6,7 +6,7 @@ const os=require('node:os');
 const assert=require('node:assert/strict');
 const {spawnSync}=require('node:child_process');
 const jsonc=require('./jsonc/main.js');
-const pkg='local-tools.si-workbench', version='1.3.2', cpp='ms-vscode.cpptools';
+const pkg='local-tools.si-workbench', version='1.3.3', cpp='ms-vscode.cpptools';
 const digest=buf=>crypto.createHash('sha256').update(buf).digest('hex');
 const hashFile=f=>digest(fs.readFileSync(f));
 const read=f=>fs.existsSync(f)?fs.readFileSync(f,'utf8'):null;
