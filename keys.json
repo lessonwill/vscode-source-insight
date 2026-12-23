@@ -1,0 +1,683 @@
+{
+  "commands": [
+    {
+      "command": "si.restore",
+      "title": "Source Insight: Show Layout",
+      "icon": "$(layout)"
+    },
+    {
+      "command": "si.focusSymbols",
+      "title": "Source Insight: 聚焦左侧符号搜索",
+      "icon": "$(symbol-method)"
+    },
+    {
+      "command": "si.toggleSymbols",
+      "title": "Source Insight: 显示或隐藏符号栏"
+    },
+    {
+      "command": "si.sortSymbols",
+      "title": "Source Insight: 切换符号排序"
+    },
+    {
+      "command": "si.bookmarks",
+      "title": "Source Insight: 管理书签"
+    },
+    {
+      "command": "si.nextFunction",
+      "title": "Source Insight: 下一函数"
+    },
+    {
+      "command": "si.prevFunction",
+      "title": "Source Insight: 上一函数"
+    },
+    {
+      "command": "si.selectionStart",
+      "title": "Source Insight: 转到选区开头"
+    },
+    {
+      "command": "si.selectionEnd",
+      "title": "Source Insight: 转到选区末尾"
+    },
+    {
+      "command": "si.blockUp",
+      "title": "Source Insight: 上一段"
+    },
+    {
+      "command": "si.blockDown",
+      "title": "Source Insight: 下一段"
+    },
+    {
+      "command": "si.parenLeft",
+      "title": "Source Insight: 左侧括号"
+    },
+    {
+      "command": "si.parenRight",
+      "title": "Source Insight: 右侧括号"
+    },
+    {
+      "command": "si.selectWord",
+      "title": "Source Insight: 选择单词"
+    },
+    {
+      "command": "si.selectSentence",
+      "title": "Source Insight: 选择语句"
+    },
+    {
+      "command": "si.highlight",
+      "title": "Source Insight: 高亮或取消高亮单词",
+      "icon": "$(symbol-color)"
+    },
+    {
+      "command": "si.selectionHistory",
+      "title": "Source Insight: 最近选区"
+    },
+    {
+      "command": "si.newLine",
+      "title": "Source Insight: 插入换行并保持光标"
+    },
+    {
+      "command": "si.cutLine",
+      "title": "Source Insight: 剪切整行"
+    },
+    {
+      "command": "si.copyLine",
+      "title": "Source Insight: 复制整行"
+    },
+    {
+      "command": "si.pasteLine",
+      "title": "Source Insight: 行首粘贴"
+    },
+    {
+      "command": "si.cutRight",
+      "title": "Source Insight: 剪切至行尾"
+    },
+    {
+      "command": "si.copyRight",
+      "title": "Source Insight: 复制至行尾"
+    },
+    {
+      "command": "si.openFiles",
+      "title": "Source Insight: 查找项目文件或打开本地文件",
+      "icon": "$(files)"
+    },
+    {
+      "command": "si.layoutB",
+      "title": "Source Insight: 布局B（代码和符号）"
+    },
+    {
+      "command": "si.layoutC",
+      "title": "Source Insight: 布局C（代码和工程）"
+    },
+    {
+      "command": "si.layoutD",
+      "title": "Source Insight: 布局D（仅编辑器）"
+    },
+    {
+      "command": "si.back",
+      "title": "Source Insight: 后退",
+      "icon": "$(arrow-left)"
+    },
+    {
+      "command": "si.forward",
+      "title": "Source Insight: 前进",
+      "icon": "$(arrow-right)"
+    },
+    {
+      "command": "si.definition",
+      "title": "Source Insight: 跳到定义",
+      "icon": "$(go-to-file)"
+    },
+    {
+      "command": "si.references",
+      "title": "Source Insight: 查找引用 (Lookup References)",
+      "icon": "$(references)"
+    }
+  ],
+  "keybindings": [
+    {
+      "key": "ctrl+=",
+      "command": "si.definition",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+/",
+      "command": "si.references",
+      "when": "editorTextFocus && !inQuickOpen && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+numpad_divide",
+      "command": "si.references",
+      "when": "editorTextFocus && !inQuickOpen && !renameInputVisible"
+    },
+    {
+      "key": "alt+-",
+      "command": "editor.action.revealDeclaration",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+0",
+      "command": "editor.action.goToTypeDefinition",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+alt+c",
+      "command": "editor.showCallHierarchy",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+/",
+      "command": "editor.action.showHover",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+,",
+      "command": "workbench.action.navigateBack",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+.",
+      "command": "workbench.action.navigateForward",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+m",
+      "command": "workbench.action.navigateLast",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+l",
+      "command": "si.focusSymbols",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+g",
+      "command": "workbench.action.showAllSymbols",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "f7",
+      "command": "workbench.action.showAllSymbols",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "alt+f8",
+      "command": "si.toggleSymbols",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "alt+f7",
+      "command": "si.sortSymbols",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "ctrl+g",
+      "command": "workbench.action.gotoLine",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "f5",
+      "command": "workbench.action.gotoLine",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "ctrl+m",
+      "command": "si.bookmarks",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "numpad_add",
+      "command": "si.nextFunction",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "numpad_subtract",
+      "command": "si.prevFunction",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+numpad_add",
+      "command": "workbench.action.editor.nextChange",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+numpad_subtract",
+      "command": "workbench.action.editor.previousChange",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+]",
+      "command": "editor.action.jumpToBracket",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+=",
+      "command": "editor.action.selectToBracket",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+-",
+      "command": "editor.action.smartSelect.expand",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+alt+[",
+      "command": "si.selectionStart",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+alt+]",
+      "command": "si.selectionEnd",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+l",
+      "command": "editor.action.openLink",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "shift+f8",
+      "command": "editor.action.marker.prevInFiles",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "shift+f9",
+      "command": "editor.action.marker.nextInFiles",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "ctrl+shift+[",
+      "command": "si.blockUp",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+shift+]",
+      "command": "si.blockDown",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+9",
+      "command": "si.parenLeft",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+0",
+      "command": "si.parenRight",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+shift+f",
+      "command": "actions.find",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "f12",
+      "command": "actions.find",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "alt+shift+p",
+      "command": "workbench.action.findInFiles",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "f3",
+      "command": "editor.action.previousMatchFindAction",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "f4",
+      "command": "editor.action.nextMatchFindAction",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "shift+f3",
+      "command": "editor.action.previousSelectionMatchFindAction",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "shift+f4",
+      "command": "editor.action.nextSelectionMatchFindAction",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "shift+f5",
+      "command": "si.selectWord",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "shift+f6",
+      "command": "expandLineSelection",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "shift+f7",
+      "command": "si.selectSentence",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "ctrl+.",
+      "command": "si.selectSentence",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "f8",
+      "command": "si.highlight",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "ctrl+shift+m",
+      "command": "si.selectionHistory",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+pageup",
+      "command": "editorScroll",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible",
+      "args": {
+        "to": "up",
+        "by": "halfPage"
+      }
+    },
+    {
+      "key": "numpad_divide",
+      "command": "editorScroll",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible",
+      "args": {
+        "to": "up",
+        "by": "halfPage"
+      }
+    },
+    {
+      "key": "ctrl+pagedown",
+      "command": "editorScroll",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible",
+      "args": {
+        "to": "down",
+        "by": "halfPage"
+      }
+    },
+    {
+      "key": "numpad_multiply",
+      "command": "editorScroll",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible",
+      "args": {
+        "to": "down",
+        "by": "halfPage"
+      }
+    },
+    {
+      "key": "alt+up",
+      "command": "scrollLineUp",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+down",
+      "command": "scrollLineDown",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+left",
+      "command": "editorScroll",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible",
+      "args": {
+        "to": "left",
+        "by": "column",
+        "value": 4
+      }
+    },
+    {
+      "key": "alt+right",
+      "command": "editorScroll",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible",
+      "args": {
+        "to": "right",
+        "by": "column",
+        "value": 4
+      }
+    },
+    {
+      "key": "ctrl+up",
+      "command": "editor.action.moveLinesUpAction",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+down",
+      "command": "editor.action.moveLinesDownAction",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+enter",
+      "command": "si.newLine",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+space",
+      "command": "editor.action.insertLineAfter",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+i",
+      "command": "editor.action.insertLineBefore",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+j",
+      "command": "editor.action.joinLines",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+u",
+      "command": "si.cutLine",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+k",
+      "command": "si.copyLine",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+p",
+      "command": "si.pasteLine",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+;",
+      "command": "si.cutRight",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+shift+k",
+      "command": "si.copyRight",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+8",
+      "command": "editor.action.triggerSuggest",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+e",
+      "command": "editor.action.insertSnippet",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+alt+s",
+      "command": "editor.action.insertSnippet",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+'",
+      "command": "editor.action.rename",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "alt+backspace",
+      "command": "undo",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "f9",
+      "command": "editor.action.outdentLines",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly && !inDebugMode"
+    },
+    {
+      "key": "f10",
+      "command": "editor.action.indentLines",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly && !inDebugMode"
+    },
+    {
+      "key": "insert",
+      "command": "editor.action.toggleOvertypeInsertMode",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !editorReadonly"
+    },
+    {
+      "key": "ctrl+o",
+      "command": "si.openFiles",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+alt+a",
+      "command": "workbench.action.files.saveAll",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+shift+w",
+      "command": "workbench.action.closeAllEditors",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+tab",
+      "command": "workbench.action.openPreviousRecentlyUsedEditor",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+shift+tab",
+      "command": "workbench.action.openPreviousRecentlyUsedEditor",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+f6",
+      "command": "workbench.action.nextEditor",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "shift+f2",
+      "command": "workbench.action.nextEditor",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "f2",
+      "command": "workbench.action.nextEditor",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "shift+f1",
+      "command": "workbench.action.previousEditor",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "alt+f6",
+      "command": "workbench.action.closeActiveEditor",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "alt+f5",
+      "command": "workbench.action.newWindow",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "f6",
+      "command": "workbench.action.splitEditor",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "alt+f10",
+      "command": "workbench.action.toggleMaximizeEditorGroup",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "ctrl+f10",
+      "command": "workbench.action.toggleMaximizeEditorGroup",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "alt+shift+w",
+      "command": "workbench.action.closeFolder",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+shift+n",
+      "command": "workbench.action.files.openFolder",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "alt+y",
+      "command": "workbench.action.openSettings",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible"
+    },
+    {
+      "key": "ctrl+shift+f1",
+      "command": "si.restore",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "ctrl+shift+f2",
+      "command": "si.layoutB",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "ctrl+shift+f3",
+      "command": "si.layoutC",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    },
+    {
+      "key": "ctrl+shift+f4",
+      "command": "si.layoutD",
+      "when": "editorTextFocus && !inQuickOpen && !suggestWidgetVisible && !renameInputVisible && !inDebugMode"
+    }
+  ],
+  "menus": {
+    "editor/title": [
+      {
+        "command": "si.back",
+        "group": "navigation@2",
+        "when": "resourceScheme == file || resourceScheme == vscode-remote || resourceScheme == untitled"
+      },
+      {
+        "command": "si.forward",
+        "group": "navigation@3",
+        "when": "resourceScheme == file || resourceScheme == vscode-remote || resourceScheme == untitled"
+      },
+      {
+        "command": "si.focusSymbols",
+        "group": "navigation@4",
+        "when": "resourceScheme == file || resourceScheme == vscode-remote || resourceScheme == untitled"
+      },
+      {
+        "command": "si.openFiles",
+        "group": "navigation@5",
+        "when": "resourceScheme == file || resourceScheme == vscode-remote || resourceScheme == untitled"
+      },
+      {
+        "command": "si.definition",
+        "group": "navigation@6",
+        "when": "resourceScheme == file || resourceScheme == vscode-remote || resourceScheme == untitled"
+      },
+      {
+        "command": "si.references",
+        "group": "navigation@7",
+        "when": "resourceScheme == file || resourceScheme == vscode-remote || resourceScheme == untitled"
+      },
+      {
+        "command": "si.highlight",
+        "group": "navigation@8",
+        "when": "resourceScheme == file || resourceScheme == vscode-remote || resourceScheme == untitled"
+      },
+      {
+        "command": "si.restore",
+        "group": "navigation@9",
+        "when": "resourceScheme == file || resourceScheme == vscode-remote || resourceScheme == untitled"
+      }
+    ]
+  }
+}

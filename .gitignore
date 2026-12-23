@@ -1,0 +1,11 @@
+/release/
+*.vsix
+*.zip
+node_modules/
+.vscode/
+*.log
+*.tmp
+.env
+.env.*
+.DS_Store
+Thumbs.db
