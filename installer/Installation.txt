@@ -1,4 +1,4 @@
-VS Code · Source Insight Layout 1.3.3
+VS Code · Source Insight Layout 1.3.4
 Windows 10 / 11 · x64 / ARM64
 中文说明在前，英文说明在后。English instructions follow the Chinese section.
 
@@ -33,11 +33,12 @@ Windows 10 / 11 · x64 / ARM64
 备份、恢复与手动安装
 • 原设置备份在 %APPDATA%\Code\User\SI-Layout-Backups。备份可能含私人配置，请勿分享。
 • 在同一台电脑上用同一用户双击 Restore.cmd，恢复首次安装前的布局设置。安装后手动改过的值会保留。
-• 若首次安装前没有本扩展，恢复时会卸载本包安装的 1.3.3。已有扩展不会自动降级。VS Code、Microsoft C/C++ 和桌面快捷方式会保留。
+• 若首次安装前没有本扩展，恢复时会卸载本包安装的 1.3.4。已有扩展不会自动降级。VS Code、Microsoft C/C++ 和桌面快捷方式会保留。
 • 如果出现设置文件语法错误，请修正 settings.json 后重试。安装程序不会更改 Windows 或 VS Code 的安全策略。
 • 手动安装时，在 Extensions 菜单选择 Install from VSIX，指定 files\si-workbench.vsix。然后将 files\preferences.json 中的设置合并到用户设置。
 
-第三方组件
+项目与第三方许可
+本项目采用 MIT 许可证，版权所有 © 2026 lessonwill。完整条款见安装包根目录的 LICENSE.txt。
 Microsoft jsonc-parser 3.3.1 使用 MIT 许可证，详见 files\jsonc\LICENSE.md。
 
 
@@ -72,9 +73,10 @@ Installation scope and network access
 Backup, recovery and manual installation
 • Backups are stored in %APPDATA%\Code\User\SI-Layout-Backups. They may contain private settings. Keep them local.
 • Double-click Restore.cmd on the same computer under the same user account to restore the layout settings from before the first installation. Values you changed afterward are preserved.
-• If the layout extension was absent before the first installation, the script removes the bundled version 1.3.3. It does not downgrade an existing extension. VS Code, Microsoft C/C++ and the desktop shortcut remain in place.
+• If the layout extension was absent before the first installation, the script removes the bundled version 1.3.4. It does not downgrade an existing extension. VS Code, Microsoft C/C++ and the desktop shortcut remain in place.
 • If settings.json contains syntax errors, correct them and try again. The installer leaves Windows and VS Code security policies unchanged.
 • To install manually, choose Install from VSIX in the Extensions menu and select files\si-workbench.vsix. Then merge files\preferences.json into your user settings.
 
-Third-party component
+Project and third-party licenses
+This project uses the MIT License. Copyright © 2026 lessonwill. See LICENSE.txt at the root of the ZIP.
 Microsoft jsonc-parser 3.3.1 is distributed under the MIT license. See files\jsonc\LICENSE.md.

@@ -4,7 +4,7 @@ foreach ($f in 'extension.js','view.js','shortcuts.js','lookup.js','hierarchy.js
 $pkg=Get-Content -Raw package.json | ConvertFrom-Json -AsHashtable
 $spec=Get-Content -Raw keys.json | ConvertFrom-Json -AsHashtable
 foreach ($k in $spec.Keys) { $pkg.contributes[$k]=$spec[$k] }
-$pkg.version='1.3.3'
+$pkg.version='1.3.4'
 $pkg | ConvertTo-Json -Depth 32 | Set-Content -LiteralPath package.json -Encoding utf8NoBOM
 foreach ($f in 'package.json','theme.json','preferences.json') { Get-Content $f -Raw | ConvertFrom-Json | Out-Null }
 $dest=Join-Path $PSScriptRoot 'si-workbench.vsix'
