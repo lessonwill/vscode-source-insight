@@ -2,7 +2,7 @@ $ErrorActionPreference='Stop'
 $src=Split-Path $PSScriptRoot -Parent
 $root=Join-Path $src 'release'
 $version=(Get-Content -LiteralPath "$src\package.json" -Raw | ConvertFrom-Json).version
-$name="VSCode-SourceInsight-$version-Windows"
+$name="VSCode-SourceInsight-$version-r1-Windows"
 $stage=Join-Path $root $name
 $f=Join-Path $stage 'files'
 $parser=Join-Path $f 'jsonc'
@@ -20,15 +20,15 @@ foreach($m in 'edit','format','parser','scanner','string-intern'){Copy-Item -Lit
 $hashes=[ordered]@{}
 foreach($n in 'si-workbench.vsix','preferences.json'){$hashes[$n]=(Get-FileHash -LiteralPath "$f\$n").Hash.ToLowerInvariant()}
 [IO.File]::WriteAllText("$f\checksums.json",($hashes | ConvertTo-Json),$utf8)
-$doc=[IO.File]::ReadAllText("$PSScriptRoot\Readme.txt")
-[IO.File]::WriteAllText("$stage\使用说明.txt",($doc -replace "\r?\n","`r`n"),[Text.UTF8Encoding]::new($true))
-Copy-Item -LiteralPath "$src\快捷键.md" -Destination $stage -Force
+$doc=[IO.File]::ReadAllText("$PSScriptRoot\Installation.txt")
+[IO.File]::WriteAllText("$stage\Installation.txt",($doc -replace "\r?\n","`r`n"),[Text.UTF8Encoding]::new($true))
+Copy-Item -LiteralPath "$src\Shortcuts.md" -Destination $stage -Force
 $z=Join-Path $root "$name.zip"
 $archive=[IO.Compression.ZipArchive]::new([IO.File]::Open($z,[IO.FileMode]::Create),[IO.Compression.ZipArchiveMode]::Create)
 try{
  foreach($item in (Get-ChildItem $stage -File -Recurse)){
   $rel=[IO.Path]::GetRelativePath($stage,$item.FullName).Replace('\','/')
-  if($rel -notmatch '^(Install.cmd|Restore.cmd|使用说明.txt|快捷键.md|files/(setup.cjs|si-workbench.vsix|preferences.json|checksums.json|jsonc/(LICENSE.md|main.js|impl/(edit|format|parser|scanner|string-intern).js)))$'){throw "Unexpected file $rel"}
+  if($rel -notmatch '^(Install\.cmd|Restore\.cmd|Installation\.txt|Shortcuts\.md|files/(setup.cjs|si-workbench.vsix|preferences.json|checksums.json|jsonc/(LICENSE.md|main.js|impl/(edit|format|parser|scanner|string-intern).js)))$'){throw "Unexpected file $rel"}
   [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,$item.FullName,$rel)|Out-Null
  }
 }finally{$archive.Dispose()}

@@ -14,7 +14,7 @@ Windows 10 / 11 · x64 / ARM64
 
 界面与快捷键
 • 扩展菜单和命令使用英文。VS Code 主菜单沿用本机显示语言。
-• 安装包包含 Source Insight Classic 主题、33 项外观设置和 95 个按键组合。完整列表见 快捷键.md。
+• 安装包包含 Source Insight Classic 主题、33 项外观设置和 95 个按键组合。完整列表见 Shortcuts.md。
 • 左侧 Symbols 列出文件内符号，右侧 Project 显示工程文件，底部 Context 预览定义。
 • 在 Relation 中选择 Callers 查看谁调用了当前函数，选择 Callees 查看它调用了谁，选择 References 查看引用。
 • 点 + 逐级展开，点函数名跳到定义，点 Call Site 查看调用语句。跳转后点 Unpin 可恢复跟随光标。
@@ -53,7 +53,7 @@ Installation
 
 Interface and shortcuts
 • The extension uses English menus and commands. VS Code keeps its own display language.
-• The package includes the Source Insight Classic theme, 33 appearance settings and 95 shortcuts. See 快捷键.md for the full bilingual list.
+• The package includes the Source Insight Classic theme, 33 appearance settings and 95 shortcuts. See Shortcuts.md for the full bilingual list.
 • Symbols on the left lists symbols in the current file. Project on the right shows project files. Context below the editor previews definitions.
 • In Relation, choose Callers to see who calls a function, Callees to see what it calls, or References to list its uses.
 • Click + to expand a level, a function name to open its definition, or Call Site to jump to the call. Click Unpin after navigating to follow the cursor again.
