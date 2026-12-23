@@ -69,7 +69,11 @@ pwsh -NoProfile -File .\installer\make-kit.ps1
 
 生成的 `si-workbench.vsix` 位于仓库根目录，Windows ZIP 位于 `release` 目录。已安装兼容 VS Code 时，可在解压后的目录中运行 `Install.cmd --self-test`，使用临时配置目录验证安装、重复安装和恢复。
 
-本项目独立开发，与 Source Insight 官方无关联。安装包包含 Microsoft [jsonc-parser](https://github.com/microsoft/node-jsonc-parser) 3.3.1 的运行时文件，用于保留设置中的注释。参见 [MIT 许可证](third_party/jsonc-parser/LICENSE.md)。
+### 开源许可
+
+本项目采用 [MIT 许可证](LICENSE)，版权所有 © 2026 lessonwill。
+
+本项目独立开发，与 Source Insight 官方无关联。安装包使用 Microsoft [jsonc-parser](https://github.com/microsoft/node-jsonc-parser) 3.3.1 保留设置文件中的注释。该组件的版权声明和许可条款见[第三方 MIT 许可证](third_party/jsonc-parser/LICENSE.md)。
 
 ## English
 
@@ -126,4 +130,8 @@ pwsh -NoProfile -File .\installer\make-kit.ps1
 
 The build writes `si-workbench.vsix` to the repository root and the Windows ZIP to `release`. If a compatible VS Code version is installed, extract the ZIP and run `Install.cmd --self-test` from the extracted folder. The test uses a temporary profile to check installation, reinstallation and restoration.
 
-This independent project is unaffiliated with Source Insight. The installer bundles runtime files from Microsoft's [jsonc-parser](https://github.com/microsoft/node-jsonc-parser) 3.3.1 to preserve comments in settings files. See the [MIT license](third_party/jsonc-parser/LICENSE.md).
+### License
+
+This project is distributed under the [MIT License](LICENSE). Copyright © 2026 lessonwill.
+
+This independent project is unaffiliated with Source Insight. The installer uses Microsoft's [jsonc-parser](https://github.com/microsoft/node-jsonc-parser) 3.3.1 to preserve comments in settings files. See the component's [MIT license and copyright notice](third_party/jsonc-parser/LICENSE.md).

@@ -3,6 +3,7 @@
   "displayName": "Source Insight Layout (Local)",
   "version": "1.3.3",
   "publisher": "local-tools",
+  "license": "MIT",
   "description": "Symbol, project and definition/reference panes using local VS Code language providers.",
   "engines": {
     "vscode": "^1.151.0"

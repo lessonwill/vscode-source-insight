@@ -11,6 +11,7 @@ $dest=Join-Path $PSScriptRoot 'si-workbench.vsix'
 $stream=[IO.File]::Open($dest,[IO.FileMode]::Create)
 $zip=[IO.Compression.ZipArchive]::new($stream,[IO.Compression.ZipArchiveMode]::Create)
 try {
+[IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,(Join-Path $PSScriptRoot 'LICENSE'),'extension/LICENSE.txt') | Out-Null
 foreach ($f in 'extension.vsixmanifest','[Content_Types].xml','package.json','theme.json','extension.js','shortcuts.js','lookup.js','hierarchy.js','view.js','view.css') {
 $entry=if ($f -match '\.(xml|vsixmanifest)$') {$f} else {"extension/$f"}
 [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,(Join-Path $PSScriptRoot $f),$entry) | Out-Null

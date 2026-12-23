@@ -23,12 +23,13 @@ foreach($n in 'si-workbench.vsix','preferences.json'){$hashes[$n]=(Get-FileHash 
 $doc=[IO.File]::ReadAllText("$PSScriptRoot\Installation.txt")
 [IO.File]::WriteAllText("$stage\Installation.txt",($doc -replace "\r?\n","`r`n"),[Text.UTF8Encoding]::new($true))
 Copy-Item -LiteralPath "$src\Shortcuts.md" -Destination $stage -Force
+Copy-Item -LiteralPath "$src\LICENSE" -Destination "$stage\LICENSE.txt" -Force
 $z=Join-Path $root "$name.zip"
 $archive=[IO.Compression.ZipArchive]::new([IO.File]::Open($z,[IO.FileMode]::Create),[IO.Compression.ZipArchiveMode]::Create)
 try{
  foreach($item in (Get-ChildItem $stage -File -Recurse)){
   $rel=[IO.Path]::GetRelativePath($stage,$item.FullName).Replace('\','/')
-  if($rel -notmatch '^(Install\.cmd|Restore\.cmd|Installation\.txt|Shortcuts\.md|files/(setup.cjs|si-workbench.vsix|preferences.json|checksums.json|jsonc/(LICENSE.md|main.js|impl/(edit|format|parser|scanner|string-intern).js)))$'){throw "Unexpected file $rel"}
+  if($rel -notmatch '^(Install\.cmd|Restore\.cmd|Installation\.txt|Shortcuts\.md|LICENSE\.txt|files/(setup.cjs|si-workbench.vsix|preferences.json|checksums.json|jsonc/(LICENSE.md|main.js|impl/(edit|format|parser|scanner|string-intern).js)))$'){throw "Unexpected file $rel"}
   [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,$item.FullName,$rel)|Out-Null
  }
 }finally{$archive.Dispose()}
