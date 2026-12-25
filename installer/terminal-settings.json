@@ -1,0 +1,31 @@
+{
+  "window.title": "Nexus Terminal${separator}${activeEditorShort}",
+  "window.restoreWindows": "none",
+  "workbench.startupEditor": "none",
+  "workbench.welcomePage.walkthroughs.openOnInstall": false,
+  "workbench.colorTheme": "Dark Modern",
+  "workbench.sideBar.location": "left",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "workbench.editor.showTabs": "multiple",
+  "workbench.editor.enablePreview": false,
+  "workbench.editor.empty.hint": "hidden",
+  "workbench.activityBar.location": "default",
+  "window.commandCenter": false,
+  "workbench.layoutControl.enabled": false,
+  "terminal.integrated.defaultLocation": "editor",
+  "terminal.integrated.confirmOnExit": "hasChildProcesses",
+  "nexus.terminal.openLocation": "editor",
+  "nexus.ui.showTreeDescriptions": true,
+  "nexus.logging.sessionTranscripts": false,
+  "nexus.terminal.highlighting.enabled": true,
+  "workbench.colorCustomizations": {
+    "titleBar.activeBackground": "#103747",
+    "titleBar.activeForeground": "#f3fafb",
+    "activityBar.activeBorder": "#5bd1c6",
+    "statusBar.background": "#103747",
+    "statusBar.noFolderBackground": "#103747",
+    "terminal.background": "#0d151e",
+    "terminal.foreground": "#dee7ef",
+    "terminalCursor.foreground": "#6cdbcc"
+  }
+}

@@ -1,4 +1,17 @@
-# Source Insight 快捷键 · Keyboard shortcuts
+# 快捷键 · Keyboard shortcuts
+
+## 模式选择与终端 · Mode picker and terminal
+
+| 快捷键 / Keys | 范围 / Scope | 操作 / Action |
+| --- | --- | --- |
+| `Ctrl+Alt+F12` | 两种模式 / Both | 切换模式 / Switch Mode |
+| `Ctrl+Shift+F1` | 终端 / Terminal | 显示 Nexus 侧栏 / Show Nexus sidebar |
+| `Ctrl+Shift+F2` | 终端 / Terminal | 快速连接 / Quick Connect |
+| `Ctrl+Shift+F3` | 终端 / Terminal | 添加服务器 / Add server |
+| `Ctrl+Shift+F4` | 终端 / Terminal | 添加串口 / Add serial profile |
+| `Ctrl+Shift+F5` | 终端 / Terminal | 列出串口 / List serial ports |
+
+## Source Insight
 
 在编辑器中使用以下 95 个按键组合。调试时，功能键沿用 VS Code 的调试行为。按 `Ctrl+Shift+P` 并输入 `Source Insight` 可查看扩展命令。表中的 `Num` 指数字小键盘。
 

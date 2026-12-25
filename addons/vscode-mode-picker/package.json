@@ -1,0 +1,42 @@
+{
+  "name": "vscode-mode-picker",
+  "displayName": "VS Code Mode Picker (Local)",
+  "description": "Choose Source Insight or SecureCRT in a local English welcome page.",
+  "version": "1.0.1",
+  "publisher": "local-tools",
+  "engines": {
+    "vscode": "^1.151.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "localMode.switch",
+        "title": "Switch Mode",
+        "category": "VS Code"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "localMode.switch",
+        "key": "ctrl+alt+f12",
+        "when": "isWindows"
+      }
+    ]
+  },
+  "license": "MIT"
+}

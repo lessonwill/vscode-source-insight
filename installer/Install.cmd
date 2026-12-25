@@ -9,7 +9,7 @@ if not exist "%KIT%\setup.cjs" goto unpack
 if not exist "%KIT%\si-workbench.vsix" goto unpack
 if not exist "%KIT%\preferences.json" goto unpack
 if not exist "%KIT%\jsonc\main.js" goto unpack
-echo VS Code - Source Insight 1.3.4
+echo VS Code - Source Insight and Terminal 1.4.0
 echo Checking Visual Studio Code...
 set "CODE_HOME=%LOCALAPPDATA%\Programs\Microsoft VS Code"
 call :compatible
@@ -35,9 +35,7 @@ set "ELECTRON_RUN_AS_NODE=1"
 if errorlevel 1 goto failed
 set "ELECTRON_RUN_AS_NODE="
 if not "%ACTION%"=="install" goto done
-"%PS%" -NoLogo -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; $desktop=[Environment]::GetFolderPath('DesktopDirectory'); $p=Join-Path $desktop 'VS Code - Source Insight.lnk'; if (!(Test-Path -LiteralPath $p)){$s=(New-Object -ComObject WScript.Shell).CreateShortcut($p); $s.TargetPath=Join-Path $env:CODE_HOME 'Code.exe'; $s.WorkingDirectory=$env:USERPROFILE; $s.IconLocation=$s.TargetPath+',0'; $s.WindowStyle=3; $s.Save()}"
-if errorlevel 1 echo Desktop shortcut unavailable. Open VS Code from the Start menu.
-echo Open a source file in VS Code. Reload existing windows with Developer: Reload Window.
+echo Open VS Code - Welcome from the desktop.
 :done
 echo Done.
 if not "%ACTION%"=="test" pause

@@ -1,0 +1,47 @@
+{
+  "name": "nexus-startup-view",
+  "displayName": "Nexus Startup View (Local)",
+  "description": "Open the connection browser and a local terminal in the dedicated VS Code instance.",
+  "version": "1.1.0",
+  "publisher": "local-tools",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "keybindings": [
+      {
+        "key": "ctrl+shift+f1",
+        "command": "workbench.view.extension.nexus"
+      },
+      {
+        "key": "ctrl+shift+f2",
+        "command": "nexus.server.quickConnect"
+      },
+      {
+        "key": "ctrl+shift+f3",
+        "command": "nexus.server.add"
+      },
+      {
+        "key": "ctrl+shift+f4",
+        "command": "nexus.serial.add"
+      },
+      {
+        "key": "ctrl+shift+f5",
+        "command": "nexus.serial.listPorts"
+      }
+    ]
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.151.0"
+  }
+}

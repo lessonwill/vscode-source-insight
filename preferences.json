@@ -1,4 +1,5 @@
 {
+  "workbench.startupEditor": "welcomePage",
   "workbench.colorTheme": "Source Insight Classic",
   "workbench.sideBar.location": "right",
   "workbench.secondarySideBar.defaultVisibility": "visibleInWorkspace",

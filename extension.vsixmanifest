@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
-<Metadata><Identity Language="en-US" Id="si-workbench" Version="1.3.4" Publisher="local-tools"/><DisplayName>Source Insight Layout (Local)</DisplayName><Description xml:space="preserve">Local source navigation panels</Description><Properties><Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.151.0"/></Properties></Metadata>
+<Metadata><Identity Language="en-US" Id="si-workbench" Version="1.4.0" Publisher="local-tools"/><DisplayName>Source Insight Layout (Local)</DisplayName><Description xml:space="preserve">Local source navigation panels</Description><Properties><Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.151.0"/></Properties></Metadata>
 <Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation>
 <Dependencies/><Assets><Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/></Assets></PackageManifest>

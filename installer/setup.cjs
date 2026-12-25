@@ -6,7 +6,7 @@ const os=require('node:os');
 const assert=require('node:assert/strict');
 const {spawnSync}=require('node:child_process');
 const jsonc=require('./jsonc/main.js');
-const pkg='local-tools.si-workbench', version='1.3.4', cpp='ms-vscode.cpptools';
+const pkg='local-tools.si-workbench', version='1.4.0', cpp='ms-vscode.cpptools';
 const digest=buf=>crypto.createHash('sha256').update(buf).digest('hex');
 const hashFile=f=>digest(fs.readFileSync(f));
 const read=f=>fs.existsSync(f)?fs.readFileSync(f,'utf8'):null;
@@ -87,11 +87,11 @@ function compare(a,b){
 function main(){
   if(!['install','restore','test'].includes(action))throw Error('Use Install.cmd or Restore.cmd.');
   const checks=JSON.parse(read(file('checksums.json')));
-  for(const f of ['si-workbench.vsix','preferences.json']){
+  for(const f of ['si-workbench.vsix','preferences.json','terminal-settings.json','nexus-quick-access.vsix','nexus-startup-view.vsix','vscode-mode-picker.vsix']){
     if(hashFile(file(f))!==checks[f])throw Error('Package checksum mismatch: '+f);
   }
   const goal=JSON.parse(read(prefs));
-  assert.equal(Object.keys(goal).length,33);
+  assert.equal(Object.keys(goal).length,34);
   assert.equal(goal['workbench.colorTheme'],'Source Insight Classic');
   const home=path.dirname(process.execPath);
   const launcher=read(path.join(home,'bin','code.cmd'));
@@ -104,20 +104,90 @@ function main(){
   const user=path.join(data,'User'),settings=path.join(user,'settings.json');
   const folder=path.join(user,'SI-Layout-Backups'),record=path.join(folder,'active.json');
   if(test)console.log('Isolated test directory:',work);
-  function code(params,timeout=120000){
-    const p=spawnSync(process.execPath,[cli,...args,...params],{
+  function code(params,timeout=120000,scope=args){
+    const p=spawnSync(process.execPath,[cli,...scope,...params],{
       encoding:'utf8',windowsHide:true,timeout,maxBuffer:8*1024*1024,
       env:{...process.env,ELECTRON_RUN_AS_NODE:'1',VSCODE_IPC_HOOK_CLI:''}});
     if(p.error || p.status!==0)throw Error(p.error?.message || p.stderr || p.stdout || 'VS Code CLI failed');
     return p.stdout;
   }
-  function installed(){
+  function installed(scope=args){
     const list=new Map();
-    for(const line of code(['--list-extensions','--show-versions']).split(/\r?\n/)){
+    for(const line of code(['--list-extensions','--show-versions'],120000,scope).split(/\r?\n/)){
       const m=line.trim().match(/^([^@\s]+)@([^\s]+)$/);
       if(m)list.set(m[1].toLowerCase(),m[2]);
     }
     return list;
+  }
+  const base=path.join(test?work:process.env.LOCALAPPDATA,'VSCode-NexusTerminal');
+  const terminalData=path.join(base,'Data'),extensions=path.join(base,'Extensions');
+  const terminalArgs=['--user-data-dir',terminalData,'--extensions-dir',extensions];
+  const terminalSettings=path.join(terminalData,'User','settings.json');
+  const nx='sentriflow.vscode-nexterminal',picker='local-tools.vscode-mode-picker';
+  const addons={'vscode-mode-picker':'1.0.1','nexus-startup-view':'1.1.0','nexus-quick-access':'1.0.1'};
+  function ensure(names,list,scope){
+    const missing=names.filter(n=>compare(list.get('local-tools.'+n)||'0.0.0',addons[n])<0);
+    if(!missing.length)return;
+    code([...missing.flatMap(n=>['--install-extension',file(n+'.vsix')]),'--force'],120000,scope);
+    const verified=installed(scope);
+    for(const n of names)if(compare(verified.get('local-tools.'+n)||'0.0.0',addons[n])<0)
+      throw Error('Extension verification failed: '+n);
+  }
+  function installModes(prior){
+    ensure(['vscode-mode-picker'],prior,args);
+    mkdir(path.dirname(terminalSettings));
+    mkdir(extensions);
+    // Reinstalling the kit never rewrites a user's terminal preferences.
+    if(!fs.existsSync(terminalSettings))write(terminalSettings,read(file('terminal-settings.json')));
+    const existing=installed(terminalArgs);
+    if(!test&&!existing.has(nx)){
+      try{
+        console.log('Installing Nexus Terminal in the dedicated window ...');
+        code(['--install-extension',nx],180000,terminalArgs);
+        if(!installed(terminalArgs).has(nx))throw Error('Missing Nexus');
+      }catch{
+        console.warn('WARNING: Install '+nx+' in VS Code - Terminal when online, then reload that window.');
+      }
+    }
+    ensure(Object.keys(addons),existing,terminalArgs);
+    console.log('Verified Welcome and isolated terminal helpers.');
+  }
+  function shortcuts(){
+    const ps=path.join(process.env.SystemRoot,'System32','WindowsPowerShell','v1.0','powershell.exe');
+    const script=String.raw`
+$ErrorActionPreference='Stop'
+$desktop=if($env:KIT_TEST_DESKTOP){$env:KIT_TEST_DESKTOP}else{[Environment]::GetFolderPath('DesktopDirectory')}
+$shell=New-Object -ComObject WScript.Shell
+$base=$env:KIT_TERMINAL
+$exe=$env:KIT_EXE
+$common='--locale=en --skip-release-notes'
+$argsByName=[ordered]@{
+ 'Welcome'="--new-window $common"
+ 'Source Insight'="--new-window --skip-welcome $common"
+ 'Terminal'=('--user-data-dir "{0}\Data" --extensions-dir "{0}\Extensions" --skip-welcome {1}' -f $base,$common)
+}
+foreach($name in $argsByName.Keys){
+ $file=Join-Path $desktop "VS Code - $name.lnk"
+ $link=$shell.CreateShortcut($file)
+ if(Test-Path -LiteralPath $file){
+   if($name -ne 'Source Insight' -or $link.TargetPath -ne $exe -or $link.Arguments){continue}
+ }
+ $link.TargetPath=$exe
+ $link.Arguments=$argsByName[$name]
+ $link.WorkingDirectory=if($name -eq 'Terminal'){$base}else{$env:USERPROFILE}
+ $link.IconLocation=if($name -eq 'Terminal'){"$env:SystemRoot\System32\cmd.exe,0"}else{"$exe,0"}
+ $link.WindowStyle=3
+ $link.Save()
+ $saved=$shell.CreateShortcut($file)
+ if($saved.TargetPath -ne $exe -or $saved.Arguments -ne $argsByName[$name]){throw 'Invalid desktop shortcut'}
+}`;
+    const desktop=test?path.join(work,'Desktop'):'';
+    if(test)mkdir(desktop);
+    const r=spawnSync(ps,['-NoProfile','-NonInteractive','-Command',script],{
+      windowsHide:true,encoding:'utf8',timeout:30000,
+      env:{...process.env,KIT_TEST_DESKTOP:desktop,KIT_TERMINAL:base,KIT_EXE:process.execPath}});
+    if(test){assert.equal(r.status,0,r.stderr);assert.equal(fs.readdirSync(desktop).length,3)}
+    else if(r.status!==0)console.warn('Desktop shortcut unavailable. Use VS Code > Switch Mode.');
   }
   function install(){
     const before=read(settings),after=patch(before,goal);
@@ -140,6 +210,8 @@ function main(){
       code(['--install-extension',vsix,'--force']);
       if(installed().get(pkg)!==version)throw Error('Extension verification failed. Settings have not been changed.');
     }else console.log('Source Insight Layout '+version+' is already installed.');
+    baseline.hadPicker ??= prior.has(picker);
+    installModes(prior);
     const next=JSON.stringify({...baseline,applied:digest(after),version},null,2);
     replace(record,state,next);
     try{replace(settings,before,after)}catch(e){
@@ -147,6 +219,7 @@ function main(){
       throw e;
     }
     console.log('Verified '+Object.keys(goal).length+' settings and SI '+version+'.');
+    shortcuts();
     if(!test && !prior.has(cpp)){
       try{
         console.log('Installing Microsoft C/C++ from the VS Code Marketplace ...');
@@ -172,6 +245,7 @@ function main(){
       write(path.join(folder,'pre-restore-'+stamp()+'.jsonc'),now);
       replace(settings,now,restored);
     }
+    if(rec.hadPicker===false && installed().get(picker)===addons['vscode-mode-picker'])code(['--uninstall-extension',picker]);
     if(!rec.wasInstalled && installed().get(pkg)===version)code(['--uninstall-extension',pkg]);
     fs.renameSync(record,path.join(folder,'restored-'+stamp()+'.json'));
     console.log('Original layout settings restored. Other extensions were kept.');
@@ -185,7 +259,15 @@ function main(){
     const merged=read(settings);
     assert(merged.includes('// Keep this comment') && merged.includes('"x": "a//b"'));
     assert.equal(patch(merged,goal),merged);
+    assert(installed().has(picker));
+    assert(!installed().has('local-tools.nexus-quick-access'));
+    assert(!installed(terminalArgs).has(pkg));
+    assert.equal(read(terminalSettings),read(file('terminal-settings.json')));
+    const custom='{"test.keep":true}';
+    replace(terminalSettings,read(terminalSettings),custom);
     install();restore();
+    assert.equal(read(terminalSettings),custom);
+    assert(!installed().has(picker));
     assert.equal(read(settings),sample);
     assert(!installed().has(pkg));
     const edited=patch(merged,{'editor.fontSize':17,'test.extra':true});
@@ -194,7 +276,7 @@ function main(){
     assert.equal(jsonc.getNodeValue(partial.get('test.extra')),true);
     assert(!partial.has('workbench.colorTheme'));
     assert(patch(null,goal).includes('Source Insight Classic'));
-    console.log('PASS: isolated VSIX install, repeat install, JSONC merge and restore.');
+    console.log('PASS: both profiles, three desktop shortcuts, VSIX install, repeat install, JSONC merge and restore.');
   }else if(action==='restore')restore();
   else install();
 }

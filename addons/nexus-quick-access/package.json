@@ -1,0 +1,170 @@
+{
+  "name": "nexus-quick-access",
+  "displayName": "Nexus Recent and Favorites (Local)",
+  "version": "1.0.1",
+  "publisher": "local-tools",
+  "description": "Recently opened and favorite Nexus connections on this computer.",
+  "engines": {
+    "vscode": "^1.151.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "views": {
+      "nexus": [
+        {
+          "id": "nxQuickRecent",
+          "name": "Recent"
+        },
+        {
+          "id": "nxQuickFavorites",
+          "name": "Favorites"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "nxQuick.open",
+        "title": "Connect",
+        "category": "Nexus",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "nxQuick.add",
+        "title": "Add to Favorites",
+        "category": "Nexus",
+        "icon": "$(star-empty)"
+      },
+      {
+        "command": "nxQuick.pick",
+        "title": "Add to Favorites…",
+        "category": "Nexus",
+        "icon": "$(add)"
+      },
+      {
+        "command": "nxQuick.remove",
+        "title": "Remove from Favorites",
+        "category": "Nexus",
+        "icon": "$(star-full)"
+      },
+      {
+        "command": "nxQuick.forget",
+        "title": "Remove from Recent",
+        "category": "Nexus",
+        "icon": "$(close)"
+      },
+      {
+        "command": "nxQuick.clear",
+        "title": "Clear Recent",
+        "category": "Nexus",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "nxQuick.refresh",
+        "title": "Refresh Quick Access",
+        "category": "Nexus",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "nxQuick.arrange",
+        "title": "Move Recent and Favorites to Top",
+        "category": "Nexus"
+      }
+    ],
+    "viewsWelcome": [
+      {
+        "view": "nxQuickRecent",
+        "contents": "Open a saved Nexus connection to see it here."
+      },
+      {
+        "view": "nxQuickFavorites",
+        "contents": "[Add to Favorites](command:nxQuick.pick)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "nxQuick.clear",
+          "when": "view == nxQuickRecent",
+          "group": "navigation@1"
+        },
+        {
+          "command": "nxQuick.pick",
+          "when": "view == nxQuickFavorites",
+          "group": "navigation@1"
+        },
+        {
+          "command": "nxQuick.refresh",
+          "when": "view == nxQuickFavorites",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "nxQuick.add",
+          "when": "view == nexusCommandCenter && viewItem =~ /^nexus\\.(server(Connected)?(\\..*)?|serialProfile(Connected|Waiting)?|localShellProfile(Connected)?)$/ && !listMultiSelection",
+          "group": "2_favorites@1"
+        },
+        {
+          "command": "nxQuick.add",
+          "when": "view == nxQuickRecent && viewItem == nxPlain",
+          "group": "inline@1"
+        },
+        {
+          "command": "nxQuick.remove",
+          "when": "(view == nxQuickFavorites || view == nxQuickRecent) && viewItem == nxStar",
+          "group": "inline@1"
+        },
+        {
+          "command": "nxQuick.add",
+          "when": "view == nxQuickRecent && viewItem == nxPlain",
+          "group": "1_favorites@1"
+        },
+        {
+          "command": "nxQuick.remove",
+          "when": "(view == nxQuickFavorites || view == nxQuickRecent) && viewItem == nxStar",
+          "group": "1_favorites@1"
+        },
+        {
+          "command": "nxQuick.forget",
+          "when": "view == nxQuickRecent",
+          "group": "2_recent@1"
+        },
+        {
+          "command": "nxQuick.clear",
+          "when": "view == nxQuickRecent",
+          "group": "2_recent@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "nxQuick.open",
+          "when": "false"
+        },
+        {
+          "command": "nxQuick.add",
+          "when": "false"
+        },
+        {
+          "command": "nxQuick.remove",
+          "when": "false"
+        },
+        {
+          "command": "nxQuick.forget",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "license": "MIT"
+}
