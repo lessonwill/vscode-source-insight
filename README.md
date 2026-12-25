@@ -6,6 +6,26 @@
 
 Choose a code editor or a separate terminal from the English welcome page. The extension uses English menus and commands, with documentation in Chinese and English. Browse C/C++ projects in VS Code with file symbols on the left, project files on the right, and a definition preview and expandable call tree below the editor.
 
+## 界面预览 · Screenshots
+
+### 欢迎页 · Welcome
+
+[![英文欢迎页，可选 Source Insight 和 SecureCRT 模式 / English welcome screen with Source Insight and SecureCRT mode choices](docs/images/welcome.jpg)](docs/images/welcome.jpg)
+
+点击 **Open Code Editor** 浏览代码，或点击 **Open Terminal** 打开独立终端。按 `Ctrl+Alt+F12` 可再次选择模式。
+
+Choose **Open Code Editor** to browse code or **Open Terminal** to open a separate terminal window. Press `Ctrl+Alt+F12` to switch modes.
+
+### 仿 SecureCRT 终端 · SecureCRT-style terminal
+
+[![Nexus Terminal 的最近连接、收藏、连接分组与串口和 SSH 标签页 / Nexus Terminal showing Recent, Favorites, connection groups, and serial and SSH tabs](docs/images/nexus-terminal.jpg)](docs/images/nexus-terminal.jpg)
+
+左侧的 **Recent** 和 **Favorites** 方便重新打开连接，**Connectivity Hub** 按组列出已保存的配置。图中的设备名称和终端输出均为离线演示数据，首次安装时连接列表为空。
+
+Reopen connections from **Recent** or **Favorites**, or browse saved profiles by group in **Connectivity Hub**. The device names and terminal output are simulated for this offline demo. A fresh installation starts with an empty connection list.
+
+### 代码浏览 · Source Insight
+
 [![TrailMap 示例中的符号列表、工程文件、定义预览和调用树 / VS Code showing symbols, project files, a definition preview and the TrailMap call tree](docs/images/trailmap.jpg)](docs/images/trailmap.jpg)
 
 **图中示例 · TrailMap** — 光标位于 `summarizeRoute` 调用处。左下角的 **Context** 预览函数定义，右下角的 **Relation** 展示四层调用关系。
